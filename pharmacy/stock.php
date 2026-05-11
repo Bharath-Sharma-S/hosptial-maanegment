@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('pharmacy'); hms_header('Low Stock Alerts','stock'); $rows=db()->query('SELECT * FROM medicines WHERE stock <= low_stock_threshold ORDER BY stock ASC')->fetchAll(); ?>
+<div class="glass-card p-3"><table class="table table-dark data-table"><thead><tr><th>Medicine</th><th>Stock</th><th>Threshold</th><th>Expiry</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr class="searchable-row"><td><?= e($r['name']) ?></td><td><span class="badge text-bg-danger"><?= (int)$r['stock'] ?></span></td><td><?= (int)$r['low_stock_threshold'] ?></td><td><?= e($r['expiry_date']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php hms_footer(); ?>
+

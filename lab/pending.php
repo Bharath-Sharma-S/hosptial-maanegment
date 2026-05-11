@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('lab'); hms_header('Pending Tests','pending'); $rows=db()->query("SELECT r.*, p.name patient, t.name test_name FROM lab_reports r JOIN patients p ON p.id=r.patient_id JOIN lab_tests t ON t.id=r.lab_test_id WHERE r.status='pending' ORDER BY r.requested_at")->fetchAll(); ?>
+<div class="glass-card p-3"><table class="table table-dark data-table"><thead><tr><th>Patient</th><th>Test</th><th>Requested</th><th>Status</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr class="searchable-row"><td><?= e($r['patient']) ?></td><td><?= e($r['test_name']) ?></td><td><?= e($r['requested_at']) ?></td><td><?= e($r['status']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php hms_footer(); ?>
+

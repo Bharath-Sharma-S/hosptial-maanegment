@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('patient'); $id=current_user()['id']; hms_header('Medical History','history'); $stmt=db()->prepare('SELECT * FROM medical_history WHERE patient_id=? ORDER BY recorded_at DESC'); $stmt->execute([$id]); ?>
+<div class="glass-card p-3"><?php foreach($stmt->fetchAll() as $r): ?><article class="searchable-row py-3 border-bottom border-info-subtle"><h2 class="h5"><?= e($r['condition_name']) ?></h2><p class="text-secondary"><?= e($r['details']) ?></p><small><?= e($r['recorded_at']) ?></small></article><?php endforeach; ?></div><?php hms_footer(); ?>
+

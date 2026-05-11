@@ -1,0 +1,4 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('receptionist'); hms_header('Receptionist Dashboard','dashboard'); ?>
+<div class="metric-grid"><div class="metric-card"><i class="fa-solid fa-user-plus"></i><span>Patients</span><strong><?= table_count('patients') ?></strong></div><div class="metric-card"><i class="fa-solid fa-calendar-days"></i><span>Today Queue</span><strong><?= table_count('appointments','appointment_date=CURDATE()') ?></strong></div><div class="metric-card"><i class="fa-solid fa-bed"></i><span>Admissions</span><strong><?= table_count('admissions',"status='admitted'") ?></strong></div><div class="metric-card"><i class="fa-solid fa-receipt"></i><span>Pending Bills</span><strong><?= table_count('billing',"payment_status!='paid'") ?></strong></div></div>
+<?php hms_footer(); ?>
+

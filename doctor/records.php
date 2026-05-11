@@ -1,0 +1,3 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('doctor'); hms_header('Patient Medical Records','records'); $rows=db()->query('SELECT mh.*, p.name patient FROM medical_history mh JOIN patients p ON p.id=mh.patient_id ORDER BY mh.recorded_at DESC')->fetchAll(); ?>
+<div class="glass-card p-3"><table class="table table-dark data-table"><thead><tr><th>Patient</th><th>Condition</th><th>Details</th><th>Date</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr class="searchable-row"><td><?= e($r['patient']) ?></td><td><?= e($r['condition_name']) ?></td><td><?= e($r['details']) ?></td><td><?= e($r['recorded_at']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php hms_footer(); ?>
+

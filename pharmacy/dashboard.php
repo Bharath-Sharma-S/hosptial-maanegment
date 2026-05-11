@@ -1,0 +1,4 @@
+<?php require_once __DIR__ . '/../includes/layout.php'; require_login('pharmacy'); hms_header('Pharmacy Dashboard','dashboard'); ?>
+<div class="metric-grid"><div class="metric-card"><i class="fa-solid fa-capsules"></i><span>Medicines</span><strong><?= table_count('medicines') ?></strong></div><div class="metric-card"><i class="fa-solid fa-triangle-exclamation"></i><span>Low Stock</span><strong><?= table_count('medicines','stock <= low_stock_threshold') ?></strong></div><div class="metric-card"><i class="fa-solid fa-calendar-xmark"></i><span>Expiring Soon</span><strong><?= table_count('medicines','expiry_date <= DATE_ADD(CURDATE(), INTERVAL 90 DAY)') ?></strong></div><div class="metric-card"><i class="fa-solid fa-cash-register"></i><span>Sales</span><strong><?= money((float)db()->query('SELECT COALESCE(SUM(total),0) FROM medicine_sales')->fetchColumn()) ?></strong></div></div>
+<?php hms_footer(); ?>
+
